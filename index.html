@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Net în mână / lună · SRL vs 2 PFA · 2026</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--text:#f4f6ff;--muted:#9ba8c4;--line:#293653;--accent:#8b7cff;--warn:#ffbd69}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b2450 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:30px 18px 50px}h1{font-size:22px;letter-spacing:-.03em;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.panel{background:#10192b;border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:16px}
+.big{flex-wrap:wrap;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}.big input{width:150px;background:transparent;border:0;border-bottom:2px dashed #465271;color:#fff;font:inherit;font-size:30px;font-weight:800;text-align:right;outline:0}
+.big input:focus{border-bottom-color:var(--accent)}
+.cards{display:grid;gap:12px}.card{background:linear-gradient(145deg,#192440,#111a2e);border:1px solid var(--line);border-radius:17px;padding:16px 18px}
+.card.best{border-color:#5c52b8}.card h2{font-size:15px;margin:0 0 10px}.card h2 small{color:var(--muted);font-weight:400;margin-left:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.who{color:var(--muted);font-size:12px}.amt{font-size:clamp(26px,6vw,34px);font-weight:800;letter-spacing:-.04em}.card.best .amt{color:#c9c2ff}
+.tg{margin-top:12px;background:#222e49;border:1px solid var(--line);color:#e8ecfa;border-radius:11px;padding:8px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.calc{margin-top:12px;overflow-x:auto}.calc table{width:100%;border-collapse:collapse;font-size:13px}.calc th,.calc td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}.calc th{color:var(--muted);font-weight:600}.calc td.r,.calc th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.calc tr.b td{font-weight:800;background:#141f36}.calc td.e{color:var(--muted);font-size:12px}
+.panel h2{font-size:17px;margin:0 0 8px}.panel ul{margin:0 0 10px;padding-left:18px;color:var(--muted);font-size:14px}.panel p{margin:0 0 10px;font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chips button{background:#111a2d;border:1px solid var(--line);color:#d7def1;border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.big input::-webkit-outer-spin-button,.big input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.big input{-moz-appearance:textfield}
+#rg{width:100%;margin-top:14px;accent-color:var(--accent)}
+.bar{height:6px;border-radius:99px;background:#1b2640;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}.card:not(.best) .bar i{background:#4a5a82}
+.bd{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:#5c52b8;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.hint{color:var(--muted);font-size:12px;margin:12px 0 0;line-height:1.5}.hint b{color:var(--text)}
+.note{color:var(--warn);font-size:13px;margin:0}.small{color:var(--muted);font-size:12px;margin:10px 0 0}
+.opt{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.opt label{display:flex;align-items:center;gap:6px}.opt input{width:70px;background:#111a2d;border:1px solid var(--line);border-radius:8px;color:#fff;padding:4px 6px;font:inherit}
+.footer{color:var(--muted);text-align:center;font-size:12px;margin-top:28px}.footer a{color:#c9c2ff;text-decoration:none;font-weight:600}.footer a:hover{text-decoration:underline}
+</style></head><body><main class="wrap">
+<h1>Cât rămâne în mână, pe lună</h1><p class="sub">Net pe persoană, după taxe și contribuții · reguli fiscale 2026 · ambii angajați deja în altă parte</p>
+<div class="panel"><label class="big">Venit total al activității <input id="rev" type="number" min="0" step="100" value="2000"> lei / lună</label>
+<input id="rg" type="range" min="0" max="10000" step="100" aria-label="Venit total pe lună">
+<div class="chips" id="chips"></div>
+<div class="opt"><label>Ore lucrate / săptămână (în total) <input id="hr" type="number" min="1" max="80" value="10"></label><label>Contabil SRL <input id="fs" type="number" min="0" value="0"> lei/lună</label><label>Contabil per PFA <input id="fp" type="number" min="0" value="0"> lei/lună</label><label>Salariu brut lunar la jobul de bază (fiecare) <input id="sal" type="number" min="0" value="6000"> lei</label></div>
+<p class="hint"><b>Salariu brut lunar la jobul de bază</b> = salariul din contractul de 8 ore pe care îl aveți deja, înainte de taxe (cifra din contract, nu ce primiți în mână). Se folosește într-un singur loc: la PFA, dacă salariul din anul fiscal precedent (pentru venituri 2026, anul 2025) a fost cel puțin 6 salarii minime, nu mai plătiți CASS minim de 2.430 lei. Aplicația folosește salariul introdus aici ca aproximare pentru acel an. Cu 6.000 lei/lună sunteți mult peste prag, deci la venitul de acum nu schimbă nimic.</p></div>
+<div class="cards" id="out" aria-live="polite"></div>
+<p class="small">Venitul se împarte 50/50, fără alte cheltuieli. Contabilul e estimare, nu dată oficială. 2026: micro 1%, dividende 16%, PFA impozit 10% + CAS/CASS pe praguri. Orientativ; confirmă cu un contabil autorizat.</p>
+<div class="panel" id="reco" style="margin-top:16px"></div>
+<footer class="footer">Implementat de <a href="https://www.linkedin.com/in/simionalexandrumihail/" target="_blank" rel="noopener noreferrer">Alex Simion</a></footer>
+</main><script>
+const MW=4050,MWH2=4325,T6=6*MW,T12=12*MW,T24=24*MW,$=i=>document.getElementById(i);
+const f=n=>{n=Math.round(n);return(n<0?'−':'')+new Intl.NumberFormat('ro-RO').format(Math.abs(n))+' lei'};
+const cassDiv=x=>x>=T24?T24*.1:x>=T12?T12*.1:x>=T6?T6*.1:0;
+const open=new Set();
+function row(l,y,e,b){return{l,y,e,b}}
+function pfa(R,F,s){const net=Math.max(0,R-F),cas=net>=T24?T24*.25:net>=T12?T12*.25:0;let cass=0,nc='Venitul net este sub 24.300 lei/an (6 salarii minime) și aveți salariu la jobul de bază: nu se datorează CASS.';
+ if(net>=T6){cass=Math.min(net,72*MW)*.1;nc='Venit net peste 24.300 lei/an: CASS = 10% din venitul net.'}else if(net>0&&s<T6){cass=T6*.1;nc='Salariul anual de la job e sub 24.300 lei: se plătește CASS minim, 10% × 24.300 = 2.430 lei.'}
+ const nk=cas?'Venit net peste 48.600 lei/an (12 salarii minime): CAS 25% pe baza de 48.600 sau 97.200 lei.':'Venitul net este sub 48.600 lei/an (12 salarii minime): CAS nu se datorează.';
+ const tax=Math.max(0,net-cas-cass)*.1,hand=R-F-cas-cass-tax;
+ return{hand,rows:[row('Venit încasat (jumătate din total)',R,'Fiecare PFA facturează jumătate.'),row('− Contabil / cheltuieli',-F,''),row('= Venit net',net,'Venit − cheltuieli.',1),
+  row('− CAS 25% (pensie)',-cas,nk),row('− CASS 10% (sănătate)',-cass,nc),row('− Impozit 10%',-tax,'10% × (venit net − CAS − CASS).'),row('= Net în mână',hand,'',1)]}}
+function divR(p,tag){const g=Math.max(0,p)/2,t=g*.16,n=g-t,c=cassDiv(n),h=n-c;
+ return{h,rows:[row('Dividend brut (jumătate din profit)',g,'Profitul distribuit se împarte 50/50.'),row('− Impozit dividende 16%',-t,'Reținut de firmă.'),
+  row('− CASS pe dividende',-c,c?'Dividend net peste 24.300 lei/an: CASS fix conform pragului.':'Dividend net sub 24.300 lei/an (6 salarii minime): CASS nu se datorează.'),row('= Net în mână',h,'',1)]}}
+function build(Rm){
+ const R=Math.max(0,Rm)*12,fs=(+$('fs').value||0)*12,fp=(+$('fp').value||0)*12,s=(+$('sal').value||0)*12;
+ const G=6*MW+6*MWH2,ga=G*.25,gb=G*.1,gt=(G-ga-gb)*.1,gnet=G-ga-gb-gt,cam=G*.0225,mandate=G+cam;
+ const o=[],pp=pfa(R/2,fp,s);
+ o.push({k:'pfa',n:'2 × PFA',s:'fiecare pe PFA-ul lui',a:pp.hand/12,b:pp.hand/12,steps:pp.rows,who:'Calcul pentru fiecare persoană (identic pentru A și B):'});
+ const pbt=R-fs,pt=Math.max(0,pbt)*.16,pn=pbt-pt,dp=divR(pn);
+ o.push({k:'srlp',n:'SRL cu impozit pe profit 16%',s:'fără salariu / mandat',a:dp.h/12,b:dp.h/12,
+  steps:[row('Venituri firmă (total)',R,'Veniturile ambilor.'),row('− Contabil SRL',-fs,''),row('= Profit înainte de impozit',pbt,'Nu avem alte cheltuieli.',1),row('− Impozit pe profit 16%',-pt,'16% din profit.'),row('= Profit net',pn,'',1),...dp.rows.map(r=>({...r,l:r.l,y:r.y})) ],
+  who:'Primele rânduri sunt pentru firmă (total). Ultimele, pentru fiecare persoană în parte (jumătate din profit).'});
+ const pm=R-R*.01-fs-mandate;
+ if(R>509850)o.push({k:'srlm',n:'SRL micro 1%',s:'administrator cu mandat la minim',bad:'Nu este disponibil: venitul anual depășește plafonul micro de 100.000 euro (≈ 509.850 lei pe an, ≈ 42.487 lei pe lună).',steps:[row('Venituri firmă',R,'Peste plafonul micro de 100.000 euro; firma ar plăti impozit pe profit 16%.')],who:'Calcul pentru firmă.'});
+ else if(pm>=0){const dm=divR(pm);o.push({k:'srlm',n:'SRL micro 1%',s:'administrator cu mandat la minim',a:dm.h/12+gnet/12,b:dm.h/12,
+  steps:[row('Venituri firmă',R,''),row('− Impozit micro 1%',-R*.01,'1% din venituri.'),row('− Contabil SRL',-fs,''),row('− Mandat administrator brut',-G,'Salariul minim: 6 luni × 4.050 + 6 luni × 4.325.'),row('− CAM 2,25%',-cam,'Contribuție plătită de firmă.'),row('= Profit',pm,'',1),...dm.rows,row('+ Net mandat (doar persoana A)',gnet,'Brut − CAS 25% − CASS 10% − impozit 10%.')],who:'Mandatul este atribuit persoanei A.'})}
+ else o.push({k:'srlm',n:'SRL micro 1%',s:'administrator cu mandat la minim',bad:'Nu iese: mandatul de administrator (min. '+f(mandate/12)+'/lună cu contribuții) depășește venitul firmei. Firma ar pierde '+f(-pm/12)+' / lună.',
+  steps:[row('Venituri firmă',R,''),row('− Impozit micro 1%',-R*.01,'1% din venituri.'),row('− Contabil SRL',-fs,''),row('− Mandat administrator brut',-G,'Micro cere un salariat cu normă întreagă sau un administrator plătit cel puțin la salariul minim: 6 luni × 4.050 + 6 luni × 4.325.'),row('− CAM 2,25%',-cam,'Contribuție plătită de firmă.'),row('= Profit',pm,'Negativ: nu există dividende de împărțit.',1)],who:'Calcul pentru firmă (total).'});
+ return o}
+function bestOf(o){const ok=o.filter(x=>!x.bad);return ok.reduce((a,b)=>a.a+a.b>=b.a+b.b?a:b)}
+function render(){
+ const Rm=Math.max(0,+$('rev').value||0),o=build(Rm);
+ const ok=o.filter(x=>!x.bad),best=ok.reduce((a,b)=>a.a+a.b>=b.a+b.b?a:b);
+ const hh=Math.min(80,Math.max(1,+$('hr').value||10)),hm=hh*52/12,mxT=Math.max(1,...ok.map(x=>x.a+x.b));
+ const out=$('out');out.replaceChildren();
+ o.forEach(x=>{const c=document.createElement('div');c.className='card'+(x===best?' best':'');
+  let h='<h2>'+x.n+(x===best?'<span class="bd">cea mai bună</span>':'')+'<small>'+x.s+'</small></h2>'+(x.bad?'<p class="note">'+x.bad+'</p>':
+  '<div class="two"><div><div class="who">Persoana A</div><div class="amt">'+f(x.a)+'</div></div><div><div class="who">Persoana B</div><div class="amt">'+f(x.b)+'</div></div></div>');
+  if(!x.bad)h+='<div class="bar"><i style="width:'+Math.max(2,(x.a+x.b)/mxT*100)+'%"></i></div><p class="small" style="margin-top:8px">Total '+f(x.a+x.b)+' / lună · ≈ '+f((x.a+x.b)/hm)+' net pe oră lucrată (la '+(hh===1?'1 oră':hh+' ore')+' / săptămână)</p>';
+  const on=open.has(x.k);
+  h+='<button class="tg" type="button" aria-expanded="'+on+'">'+(on?'Ascunde calculul':'Vezi calculul')+'</button>';
+  if(on){h+='<div class="calc"><p class="who">'+x.who+'</p><table><thead><tr><th>Pas</th><th class="r">pe lună</th><th class="r">pe an</th><th>De ce</th></tr></thead><tbody>'+
+   x.steps.map(r=>'<tr'+(r.b?' class="b"':'')+'><td>'+r.l+'</td><td class="r">'+f(r.y/12)+'</td><td class="r">'+f(r.y)+'</td><td class="e">'+r.e+'</td></tr>').join('')+'</tbody></table></div>'}
+  c.innerHTML=h;c.querySelector('.tg').onclick=()=>{open.has(x.k)?open.delete(x.k):open.add(x.k);render()};out.append(c)});reco(o,best,Rm)}
+function reco(o,best,Rm){
+ if(!(Rm>0)){$('reco').innerHTML='<h2>Recomandare</h2><p>Introdu un venit total mai mare de 0 ca să primești o recomandare.</p>';return}
+ const tot=x=>x.a+x.b,ok=o.filter(x=>!x.bad).sort((a,b)=>tot(b)-tot(a)),nx=ok[1],fp=(+$('fp').value||0)*12;
+ const perNet=Rm*12/2-fp,why=[];
+ if(best.k==='pfa'){
+  why.push(perNet<T6?'Fiecare PFA are sub 24.300 lei venit net pe an, deci plătește doar impozitul de 10%, fără CAS și fără CASS.':perNet<T12?'Fiecare PFA plătește impozit 10% și CASS 10% pe venitul net, fără CAS (sub 48.600 lei net pe an).':'Fiecare PFA plătește impozit 10%, CASS 10% și CAS 25%, dar rămâne mai avantajos decât SRL la cifrele de acum.');
+  why.push('Administrare mai simplă: fără bilanț și fără contabilitate în partidă dublă.');
+  why.push('Fiecare PFA trebuie să aibă activitate și clienți reali, separați.')}
+ else if(best.k==='srlp'){why.push('Impozit 16% pe profit și 16% pe dividende, dar fără să plătești un mandat de administrator.');why.push('Cere contabilitate în partidă dublă, bilanț anual și un contabil.')}
+ else{why.push('Impozit de doar 1% pe venit, iar mandatul de administrator aduce contribuții pentru pensie și sănătate.');why.push('Rămâi în micro doar sub 100.000 euro cifră de afaceri pe an și cu mandatul plătit cel puțin la salariul minim.')}
+ let ch='';
+ for(let r=Rm+250;r<=60000;r+=250){const b2=bestOf(build(r));if(b2.k!==best.k){ch='Dacă venitul total crește la aproximativ <b>'+f(r)+' / lună</b>, devine mai avantajoasă varianta <b>'+b2.n+'</b>.';break}}
+ if(!ch)ch='Până la 60.000 lei / lună venit total, la aceste ipoteze nu se schimbă varianta câștigătoare.';
+ $('reco').innerHTML='<h2>Recomandare</h2><p>La un venit total de <b>'+f(Rm)+' / lună</b>, varianta cu cel mai mult net în mână este <b>'+best.n+'</b>: '+f(tot(best))+' / lună împreună ('+f(best.a)+' + '+f(best.b)+')'+(nx?', cu '+f(tot(best)-tot(nx))+' / lună mai mult decât '+nx.n+'.':'.')+'</p><ul>'+why.map(w=>'<li>'+w+'</li>').join('')+'</ul><p>'+ch+'</p><p>Praguri de urmărit la 2 PFA: de la aproximativ <b>'+f(2*(T6+fp)/12)+' / lună</b> venit total apare CASS 10%, iar de la <b>'+f(2*(T12+fp)/12)+' / lună</b> apare și CAS 25%.</p><p class="hint">Recomandare orientativă, calculată doar din cifrele introduse; nu este consultanță fiscală. Confirmă alegerea cu un contabil autorizat înainte de a o implementa.</p>'}
+const IDS=['rev','fs','fp','sal','hr'],KEY='comparatorSimplu2026';
+let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!sv&&String(window.name).startsWith('cmp:'))try{sv=JSON.parse(window.name.slice(4))}catch(e){}
+if(sv)IDS.forEach(i=>{if(sv[i]!=null)$(i).value=sv[i]});
+const chips=$('chips');[1000,2000,3000,5000,8000].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=new Intl.NumberFormat('ro-RO').format(v)+' lei';b.onclick=()=>{$('rev').value=v;render()};b.dataset.v=v;chips.append(b)});
+function sync(){const v=+$('rev').value||0;$('rg').value=Math.min(v,10000);chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));
+ const js=JSON.stringify(Object.fromEntries(IDS.map(i=>[i,$(i).value])));window.name='cmp:'+js;
+ try{localStorage.setItem(KEY,js)}catch(e){}}
+const _r=render;render=function(){_r();sync()};
+$('rg').oninput=()=>{$('rev').value=$('rg').value;render()};
+IDS.forEach(i=>$(i).oninput=render);render();
+</script></body></html>
