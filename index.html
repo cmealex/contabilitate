@@ -20,22 +20,37 @@
 #rg{width:100%;margin-top:14px;accent-color:var(--accent)}
 .bar{height:6px;border-radius:99px;background:#1b2640;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}.card:not(.best) .bar i{background:#4a5a82}
 .bd{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:99px;background:#5c52b8;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.adv{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:36px}summary::-webkit-details-marker{display:none}summary:after{content:"＋";color:var(--muted)}details[open]>summary:after{content:"−"}
+details.box{margin-top:14px;margin-bottom:0}details.box[open]>summary{margin-bottom:10px}.rules{margin:0;padding-left:18px;color:var(--muted);font-size:13px}.rules li{margin:0 0 8px}.rules b{color:var(--text)}
+.opt input{font-size:16px}.tg{min-height:44px}.chips button{min-height:38px}
+@media(max-width:560px){.opt{flex-direction:column;align-items:stretch}.opt label{justify-content:space-between;width:100%}.big input{width:130px}}
+.cards{grid-template-columns:minmax(0,1fr)}.cards>.card{min-width:0}.calc{max-width:100%;-webkit-overflow-scrolling:touch}
+.opt label input{font-size:16px}
 .hint{color:var(--muted);font-size:12px;margin:12px 0 0;line-height:1.5}.hint b{color:var(--text)}
 .note{color:var(--warn);font-size:13px;margin:0}.small{color:var(--muted);font-size:12px;margin:10px 0 0}
 .opt{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:12px}.opt label{display:flex;align-items:center;gap:6px}.opt input{width:70px;background:#111a2d;border:1px solid var(--line);border-radius:8px;color:#fff;padding:4px 6px;font:inherit}
 .footer{color:var(--muted);text-align:center;font-size:12px;margin-top:28px}.footer a{color:#c9c2ff;text-decoration:none;font-weight:600}.footer a:hover{text-decoration:underline}
 </style></head><body><main class="wrap">
-<h1>Cât rămâne în mână, pe lună</h1><p class="sub">Net pe persoană, după taxe și contribuții · reguli fiscale 2026 · ambii angajați deja în altă parte</p>
-<div class="panel"><label class="big">Venit total al activității <input id="rev" type="number" min="0" step="100" value="2000"> lei / lună</label>
+<h1>Cât rămâne în mână, pe lună</h1><p class="sub">Net pe persoană, după taxe și contribuții · reguli 2026 · amândoi sunteți deja angajați în altă parte</p>
+<div class="panel"><label class="big">Venit total al activității <input id="rev" type="number" inputmode="numeric" min="0" step="100" value="2000"> lei / lună</label>
 <input id="rg" type="range" min="0" max="10000" step="100" aria-label="Venit total pe lună">
 <div class="chips" id="chips"></div>
-<div class="opt"><label>Ore lucrate / săptămână (în total) <input id="hr" type="number" min="1" max="80" value="10"></label><label>Contabil SRL <input id="fs" type="number" min="0" value="0"> lei/lună</label><label>Contabil per PFA <input id="fp" type="number" min="0" value="0"> lei/lună</label><label>Salariu brut lunar la jobul de bază (fiecare) <input id="sal" type="number" min="0" value="6000"> lei</label></div>
-<p class="hint"><b>Salariu brut lunar la jobul de bază</b> = salariul din contractul de 8 ore pe care îl aveți deja, înainte de taxe (cifra din contract, nu ce primiți în mână). Se folosește într-un singur loc: la PFA, dacă salariul din anul fiscal precedent (pentru venituri 2026, anul 2025) a fost cel puțin 6 salarii minime, nu mai plătiți CASS minim de 2.430 lei. Aplicația folosește salariul introdus aici ca aproximare pentru acel an. Cu 6.000 lei/lună sunteți mult peste prag, deci la venitul de acum nu schimbă nimic.</p></div>
+<details class="adv"><summary>Setări avansate</summary>
+<div class="opt"><label>Contabil SRL (lei / lună) <input id="fs" type="number" inputmode="numeric" min="0" value="200"></label><label>Contabil per PFA (lei / lună) <input id="fp" type="number" inputmode="numeric" min="0" value="0"></label><label>Ore lucrate / săptămână, în total <input id="hr" type="number" inputmode="numeric" min="1" max="80" value="10"></label><label>Salariu brut lunar la jobul de bază (fiecare) <input id="sal" type="number" inputmode="numeric" min="0" value="6000"></label></div>
+<p class="hint"><b>Salariu brut lunar la jobul de bază</b> = salariul din contractul actual, înainte de taxe. Contează doar la PFA: dacă în anul precedent a fost cel puțin 6 salarii minime, nu plătiți CASS minim de 2.430 lei. Cu 6.000 lei/lună nu schimbă nimic.</p></details></div>
 <div class="cards" id="out" aria-live="polite"></div>
-<p class="small">Venitul se împarte 50/50, fără alte cheltuieli. Contabilul e estimare, nu dată oficială. 2026: micro 1%, dividende 16%, PFA impozit 10% + CAS/CASS pe praguri. Orientativ; confirmă cu un contabil autorizat.</p>
-<div class="panel" id="reco" style="margin-top:16px"></div>
+<details class="panel box"><summary>Recomandare</summary><div id="reco"></div></details>
+<details class="panel box"><summary>Ipoteze și reguli folosite</summary>
+<ul class="rules"><li><b>SRL, impozit pe profit:</b> firma plătește 16% pe profit, apoi la dividende se reține încă 16% (impozit final), iar CASS 10% se plătește doar dacă dividendele nete ale fiecăruia ajung la 24.300 lei pe an: 2.430 lei de la 24.300, 4.860 lei de la 48.600, 9.720 lei de la 97.200. Nu există un impozit de 10% pe dividende în 2026.</li>
+<li><b>SRL micro:</b> 1% pe venituri (plafon 100.000 euro), apoi aceleași 16% și CASS la dividende. Cere un administrator cu mandat plătit cel puțin la salariul minim, cu CAS 25%, CASS 10%, impozit 10% și CAM 2,25%.</li>
+<li><b>PFA, sistem real:</b> impozit 10% după CAS și CASS. CAS 25% doar de la 48.600 lei net pe an, CASS 10% de la 24.300 lei net pe an.</li>
+<li>Pragurile se calculează la salariul minim de 4.050 lei (1 ianuarie 2026). Mandatul folosește 4.050 lei până în iunie și 4.325 lei din iulie.</li>
+<li>Venitul se împarte 50/50, fără alte cheltuieli. Contabilul este o estimare, nu o dată oficială. Nu sunt incluse TVA, rezerva legală de 5% și costurile de înființare ale SRL-ului.</li>
+<li>Orientativ, nu consultanță fiscală: confirmă cu un contabil autorizat.</li></ul></details>
 <footer class="footer">Implementat de <a href="https://www.linkedin.com/in/simionalexandrumihail/" target="_blank" rel="noopener noreferrer">Alex Simion</a></footer>
-</main><script>
+</main>
+<script>
 const MW=4050,MWH2=4325,T6=6*MW,T12=12*MW,T24=24*MW,$=i=>document.getElementById(i);
 const f=n=>{n=Math.round(n);return(n<0?'−':'')+new Intl.NumberFormat('ro-RO').format(Math.abs(n))+' lei'};
 const cassDiv=x=>x>=T24?T24*.1:x>=T12?T12*.1:x>=T6?T6*.1:0;
@@ -82,7 +97,7 @@ function render(){
    x.steps.map(r=>'<tr'+(r.b?' class="b"':'')+'><td>'+r.l+'</td><td class="r">'+f(r.y/12)+'</td><td class="r">'+f(r.y)+'</td><td class="e">'+r.e+'</td></tr>').join('')+'</tbody></table></div>'}
   c.innerHTML=h;c.querySelector('.tg').onclick=()=>{open.has(x.k)?open.delete(x.k):open.add(x.k);render()};out.append(c)});reco(o,best,Rm)}
 function reco(o,best,Rm){
- if(!(Rm>0)){$('reco').innerHTML='<h2>Recomandare</h2><p>Introdu un venit total mai mare de 0 ca să primești o recomandare.</p>';return}
+ if(!(Rm>0)){$('reco').innerHTML='<p>Introdu un venit total mai mare de 0 ca să primești o recomandare.</p>';return}
  const tot=x=>x.a+x.b,ok=o.filter(x=>!x.bad).sort((a,b)=>tot(b)-tot(a)),nx=ok[1],fp=(+$('fp').value||0)*12;
  const perNet=Rm*12/2-fp,why=[];
  if(best.k==='pfa'){
@@ -94,8 +109,8 @@ function reco(o,best,Rm){
  let ch='';
  for(let r=Rm+250;r<=60000;r+=250){const b2=bestOf(build(r));if(b2.k!==best.k){ch='Dacă venitul total crește la aproximativ <b>'+f(r)+' / lună</b>, devine mai avantajoasă varianta <b>'+b2.n+'</b>.';break}}
  if(!ch)ch='Până la 60.000 lei / lună venit total, la aceste ipoteze nu se schimbă varianta câștigătoare.';
- $('reco').innerHTML='<h2>Recomandare</h2><p>La un venit total de <b>'+f(Rm)+' / lună</b>, varianta cu cel mai mult net în mână este <b>'+best.n+'</b>: '+f(tot(best))+' / lună împreună ('+f(best.a)+' + '+f(best.b)+')'+(nx?', cu '+f(tot(best)-tot(nx))+' / lună mai mult decât '+nx.n+'.':'.')+'</p><ul>'+why.map(w=>'<li>'+w+'</li>').join('')+'</ul><p>'+ch+'</p><p>Praguri de urmărit la 2 PFA: de la aproximativ <b>'+f(2*(T6+fp)/12)+' / lună</b> venit total apare CASS 10%, iar de la <b>'+f(2*(T12+fp)/12)+' / lună</b> apare și CAS 25%.</p><p class="hint">Recomandare orientativă, calculată doar din cifrele introduse; nu este consultanță fiscală. Confirmă alegerea cu un contabil autorizat înainte de a o implementa.</p>'}
-const IDS=['rev','fs','fp','sal','hr'],KEY='comparatorSimplu2026';
+ $('reco').innerHTML='<p>La un venit total de <b>'+f(Rm)+' / lună</b>, varianta cu cel mai mult net în mână este <b>'+best.n+'</b>: '+f(tot(best))+' / lună împreună ('+f(best.a)+' + '+f(best.b)+')'+(nx?', cu '+f(tot(best)-tot(nx))+' / lună mai mult decât '+nx.n+'.':'.')+'</p><ul>'+why.map(w=>'<li>'+w+'</li>').join('')+'</ul><p>'+ch+'</p><p>Praguri de urmărit la 2 PFA: de la aproximativ <b>'+f(2*(T6+fp)/12)+' / lună</b> venit total apare CASS 10%, iar de la <b>'+f(2*(T12+fp)/12)+' / lună</b> apare și CAS 25%. Peste fiecare prag netul poate scădea brusc, pentru că contribuția se aplică de la primul leu: un venit puțin mai mare poate lăsa mai puțin în mână.</p><p class="hint">Recomandare orientativă, calculată doar din cifrele introduse; nu este consultanță fiscală. Confirmă alegerea cu un contabil autorizat înainte de a o implementa.</p>'}
+const IDS=['rev','fs','fp','sal','hr'],KEY='comparatorSimplu2026v2';
 let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!sv&&String(window.name).startsWith('cmp:'))try{sv=JSON.parse(window.name.slice(4))}catch(e){}
 if(sv)IDS.forEach(i=>{if(sv[i]!=null)$(i).value=sv[i]});
